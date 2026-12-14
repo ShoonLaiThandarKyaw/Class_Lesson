@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="reg.css">
+</head>
+<body>
+    <div class="container">
+        <div id="register-box" class="card">
+            <h2>Create Account</h2>
+            <p class="subtitle">Register first, then log in to continue</p>
+
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your full name">
+                    <small class="error-msg" id="reg-name-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="example@gmail.com">
+                    <small class="error-msg" id="reg-email-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Minimun 6 characters">
+                    <small class="error-msg" id="reg-password-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" placeholder="Re-enter password">
+                    <small class="error-msg" id="reg-confirm-error"></small>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+
+            <p class="switch-text">
+                Already have an account? <a href="#" id="go-to-login">Login here</a>
+            </p>
+        </div>
+
+        <div id="login-box" class="card hidden">
+            <h2>Login</h2>
+            <div id="login-notice" class="success-banner hidden"></div>
+            <p id="login-global-error" class="error-banner hidden"></p>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="Enter registered email">
+                    <small class="error-msg" id="login-email-error"></small>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter registered password">
+                    <small class="error-msg" id="login-password-error"></small>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <p class="switch-text">
+                Don't have an account? <a href="#" id="go-to-register">Register here</a>
+            </p>
+
+        </div>
+
+        <!-- Home Page Session -->
+         <div id="home-box" class="card home-card hidden">
+            <div class="home-header">
+                <div>
+                    <h2 id="welcome-user">Welcome!</h2>
+                    <p class="user-email" id="user-email-display"></p>
+                </div>
+                <button type="button" id="logout-btn" class="btn-logout">Logout</button>
+            </div>
+
+            <hr class="divider" />
+
+            <!-- Create/Edit Item Form -->
+            <h3 id="form-heading">Create New Item</h3>
+            <form id="item-form" novalidate>
+                <input type="hidden" id="edit-item-id">
+
+                <div class="form-group">
+                    <label for="item-title">Title</label>
+                    <input type="text" id="item-title" placeholder="Enter title">
+                    <small class="error-msg" id="item-title-error"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="item-desc">Description</label>
+                    <textarea id="item-desc" row="3" placeholder="Enter description"></textarea>
+                    <small class="error-msg" id="item-desc-error"></small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="save-item-btn" class="btn">Add Item</button>
+                    <button type="submit" id="cancel-edit-btn" class="btn btn-secondary hidden">Cancel</button>
+                </div>
+            </form>
+
+            <hr class="divider" />
+
+            <!-- Item List (Handled via e.target)-->
+            <h3 class="saveHeader">Saved Items (<span id="item-count">0</span>)</h3>
+            <div id="items-list" class="items-list"></div>
+        </div>
+    </div>
+
+    <script src="reg.js"></script>
+</body>
+</html>
